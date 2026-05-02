@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+/* ─────────────────────────────────────────────────────────
+   TAILWIND v4 THEME
+   All design tokens live here as CSS custom properties
+   and are registered with @theme so Tailwind generates
+   utility classes from them (e.g. bg-bg, text-text-2).
+   ───────────────────────────────────────────────────────── */
+@theme {
+  /* Fonts — to swap a font:
+     1. Update the value below
+     2. Update the Google Fonts / Fontshare link in index.html */
+  --font-heading: "Clash Display", sans-serif;
+  --font-body: "Syne", sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  /* Background scale */
+  --color-bg:        #080808;
+  --color-bg-2:      #0f0f0f;
+  --color-bg-3:      #161616;
+
+  /* Surface scale */
+  --color-surface:   #1a1a1a;
+  --color-surface-2: #222222;
+
+  /* Border scale */
+  --color-border:       #2a2a2a;
+  --color-border-light: #333333;
+
+  /* Accent */
+  --color-accent: #c8f135;
+
+  /* Text scale */
+  --color-text-1: #ffffff;
+  --color-text-2: #a0a0a0;
+  --color-text-3: #606060;
+
+  /* Custom animations */
+  --animate-fade-in-up:    fadeInUp 0.7s ease both;
+  --animate-fade-in:       fadeIn 0.4s ease both;
+  --animate-glow-pulse:    glowPulse 2s ease infinite;
+  --animate-spin-slow:     spinSlow 20s linear infinite;
+  --animate-spin-slow-rev: spinSlow 30s linear infinite reverse;
+  --animate-blink:         blink 1.06s step-end infinite;
+
+  /* Keyframes */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes glowPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(200,241,53,0); }
+    50%      { box-shadow: 0 0 20px 4px rgba(200,241,53,0.2); }
+  }
+  @keyframes spinSlow {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes blink {
+    0%,100% { opacity: 1; }
+    50%     { opacity: 0; }
+  }
+}
+
+/* ─────────────────────────────────────────────────────────
+   BASE LAYER
+   ───────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-1);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #000;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--color-bg); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-light);
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+}
+
+/* ─────────────────────────────────────────────────────────
+   UTILITIES LAYER — custom classes used in components
+   ───────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Fixed dot-grid background */
+  .dot-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image: radial-gradient(circle, #2a2a2a 1px, transparent 1px);
+    background-size: 32px 32px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  /* Animation delay steps */
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+  .delay-500 { animation-delay: 0.5s; }
+
+  /* Gradient text helper */
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
